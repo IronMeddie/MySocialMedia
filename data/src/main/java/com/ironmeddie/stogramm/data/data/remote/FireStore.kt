@@ -98,6 +98,7 @@ class MyFireStore {
 
 
     suspend fun updatePostLink(url: String, postId: String) {
+        Log.d("updatePostLink", "updatePostLink $url")
         db?.collection(POSTS_NODE)?.document(postId)?.update(PostNodes.fileUrl, url)?.await()
     }
 

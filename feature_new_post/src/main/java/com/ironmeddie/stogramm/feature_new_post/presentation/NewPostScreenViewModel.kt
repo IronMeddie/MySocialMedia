@@ -28,8 +28,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class NewPostViewModel @Inject constructor(
-    @ApplicationContext context: Context,
-    private val newPhotoUseCase: PostNewPhotoUseCase
+    @ApplicationContext context: Context
 ) : ViewModel() {
 
     private val workManager = WorkManager.getInstance(context)

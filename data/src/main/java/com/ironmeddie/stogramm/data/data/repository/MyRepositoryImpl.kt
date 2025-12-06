@@ -1,6 +1,7 @@
 package com.ironmeddie.data.data.repository
 
 import android.net.Uri
+import android.util.Log
 import com.ironmeddie.stogramm.data.data.dao.UserDao
 import com.google.firebase.auth.ktx.auth
 import com.google.firebase.ktx.Firebase
@@ -57,6 +58,7 @@ class MyRepositoryImpl @Inject constructor(
     }
 
     override suspend fun newPost(fileUri: Uri, description: String) {
+        Log.d("MyRepositoryImpl", "newPost $fileUri $description")
         val postId = firestore.newPost(description)
         val url = storage.setFileToStorage(fileUri, FirebaseStorageApp.FileType.PostMedia, postId)
         firestore.updatePostLink(url, postId)
