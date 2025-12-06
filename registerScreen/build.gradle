@@ -1,11 +1,12 @@
 plugins {
     id 'com.android.library'
     id 'org.jetbrains.kotlin.android'
-    id 'kotlin-kapt'
+    id 'com.google.devtools.ksp'
+    id 'org.jetbrains.kotlin.plugin.compose'
 }
 
 android {
-    namespace 'com.ironmeddie.registerscreen'
+    namespace 'com.ironmeddie.stogramm.registerscreen'
     compileSdk sdk.compil
 
     defaultConfig {
@@ -22,11 +23,11 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
     }
     kotlinOptions {
-        jvmTarget = '1.8'
+        jvmTarget = '21'
     }
     buildFeatures {
         compose true
@@ -61,7 +62,7 @@ dependencies {
 
     //hilt
     implementation libs.hilt
-    kapt libs.hilt_compiler
+    ksp libs.hilt_compiler
     implementation libs.hilt_navigation_compose
 
 
